@@ -1,69 +1,136 @@
-# Screen Balance - Social Media and Mental Health Analysis
+# Screen Balance - Social Media and Mental Health Prediction
 
-## Project Overview
+## Live Demo
 
-This project analyzes social media usage patterns and their relationship with mental health indicators using the **SMMH dataset**. The work includes:
+Streamlit App: https://screen-balance.streamlit.app/
 
-- exploratory data analysis (EDA),
-- feature-level statistical interpretation,
-- visual storytelling with charts,
-- and documented assignment outputs (both notebook and document formats).
+## Overview
 
-The final deliverables are organized for academic submission and portfolio presentation.
+Screen Balance is an end-to-end data science and machine learning project focused on understanding how social media behavior relates to mental health outcomes.
+
+The repository includes:
+
+- EDA and analysis notebooks
+- assignment documentation and reports
+- graph-based insights and visualizations
+- a deployable machine learning web application
+
+## Problem Statement
+
+Given survey-based social media usage patterns, predict a depression risk category:
+
+- Low Risk
+- Medium Risk
+- High Risk
+
+## ML Solution Summary
+
+- Task Type: Multi-class classification
+- Algorithm Used: Random Forest Classifier
+- Training Script: prediction_app/train_model.py
+- Inference App: prediction_app/app.py
+- Serialized Model: prediction_app/random_forest_model.pkl
+
+Target construction:
+
+- Depression score 1-2 -> Low Risk
+- Depression score 3 -> Medium Risk
+- Depression score 4-5 -> High Risk
+
+## Current Model Metrics
+
+From the latest training run on the available dataset split:
+
+- Accuracy: 55.67%
+- Weighted F1-score: 0.52
+
+Important note:
+
+This dataset is cross-sectional and survey-based. The model captures predictive patterns and associations, not causation.
+
+## Tech Stack
+
+- Python
+- Pandas, NumPy
+- scikit-learn
+- Streamlit
 
 ## Repository Structure
 
-- `Assignments_ipynb/`
-  - Jupyter notebooks containing analysis workflows and assignment tasks.
-  - Includes final notebooks for assignments 7, 9, 10, 11, 12, and 14.
-  - Includes `smmh_complete.ipynb` as a consolidated notebook artifact.
+```
+AI_SUBMISSION/
+|- Assignments_Doc/
+|- Assignments_ipynb/
+|- Dataset/
+|  |- smmh.csv
+|  |- dataset_link.txt
+|- Graphs/
+|- prediction_app/
+|  |- app.py
+|  |- train_model.py
+|  |- requirements.txt
+|  |- random_forest_model.pkl
+|- README.md
+|- chatbot_link.txt
+|- Filled_EDA_Workbook_Final.docx
+|- IEEE_Research_Paper.docx
+|- Literature_Review.docx
+```
 
-- `Assignments_Doc/`
-  - Document-format assignment submissions (`Assignment1` to `Assignment15`).
-  - Includes final edited write-ups for assignment milestones.
+## How to Run Locally
 
-- `Dataset/`
-  - `smmh.csv`: primary dataset used for analysis.
-  - `dataset_link.txt`: source/reference link for dataset access.
+1. Clone the repository.
+2. Go to the app folder:
 
-- `Graphs/`
-  - 10 generated PNG visualizations used in analysis and reporting, including:
-    - social media usage by age and gender,
-    - platform popularity,
-    - relationships between usage behavior and concentration,
-    - depression and relationship-status trends.
+```bash
+cd prediction_app
+```
 
-- Root-level files
-  - `Filled_EDA_Workbook_Final.docx`: workbook-style analysis summary.
-  - `IEEE_Research_Paper.docx`: research paper draft/final.
-  - `Literature_Review.docx`: literature survey summary.
-  - `chatbot_link.txt`: deployed chatbot/application link.
+3. Install dependencies:
 
-## What Was Done in This Project
+```bash
+pip install -r requirements.txt
+```
 
-1. Collected and prepared the social media and mental health dataset.
-2. Performed EDA on numerical and categorical variables.
-3. Built correlation and feature-level insight analysis.
-4. Generated 10 presentation-ready visualizations.
-5. Documented findings, limitations, and interpretation notes.
-6. Compiled results into assignment documents and research paper format.
-7. Added deployment/reference link for the chatbot/application component.
+4. Train and save the model:
 
-## Key Outputs
+```bash
+python train_model.py
+```
 
-- Statistical exploration notebooks
-- Assignment reports in document form
-- Graphical evidence for trends and comparisons
-- Final research and literature review documents
+5. Launch Streamlit app:
 
-## How to Use This Repository
+```bash
+streamlit run app.py
+```
 
-1. Open notebooks from `Assignments_ipynb/` in Jupyter or VS Code.
-2. Use `Dataset/smmh.csv` as the data source for reruns.
-3. Refer to `Graphs/` for exported visual outputs.
-4. Read `IEEE_Research_Paper.docx` and `Literature_Review.docx` for compiled written work.
+## Deployment
 
-## Notes
+This project is deployed on Streamlit Community Cloud using:
 
-- This repository is structured as a submission-style portfolio with both code and documentation artifacts.
-- Binary files (`.docx`, `.png`, `.ipynb`) are intentionally included because they are primary deliverables.
+- Repository: Varad-Miwale/screen-balance
+- Branch: main
+- App entry file: prediction_app/app.py
+
+## Inputs Used by the Web App
+
+The app predicts risk based on these features:
+
+- Age
+- Average social media time spent per day
+- Purposeless social media usage frequency
+- Distraction level due to social media
+- Worry or anxiety level
+- Social comparison frequency
+- Sleep issues frequency
+
+## Project Deliverables
+
+- Assignment notebooks and analysis artifacts
+- Documented assignment submissions
+- Visual insight graphs
+- End-to-end deployed ML prediction app
+
+## Disclaimer
+
+This tool is for educational and research demonstration purposes only. It is not a medical diagnostic system and must not be used as a substitute for professional mental health advice.
